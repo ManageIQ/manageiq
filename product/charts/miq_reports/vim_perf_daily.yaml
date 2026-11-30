@@ -73,6 +73,8 @@ cols:
 - derived_storage_mem_registered
 - derived_storage_mem_unregistered
 - derived_storage_mem_unmanaged
+- mem_usage_absolute_average
+- mem_swapped_absolute_average
 - assoc_ids
 
 # Included tables (joined, has_one, has_many) and columns
@@ -146,6 +148,8 @@ col_order:
 - resource.cpu_usage_rate_average_low_over_time_period
 - resource.derived_memory_used_high_over_time_period
 - resource.derived_memory_used_low_over_time_period
+- mem_usage_absolute_average
+- mem_swapped_absolute_average
 - assoc_ids
 
 # Column titles, in order
@@ -210,6 +214,8 @@ headers:
 - Low % Oper Range
 - High Oper Range
 - Low Oper Range
+- Avg Memory Usage
+- Avg Swap Used
 - Associated Record IDs
 
 # Condition expression for search filtering
