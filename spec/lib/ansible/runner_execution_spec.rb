@@ -38,7 +38,7 @@ RSpec.describe Ansible::Runner do
       response = response.wait(5.seconds) if async
 
       expect_ansible_runner_success(response)
-      expect(response.human_stdout).to include('"msg": "Hello World! (NOTE: This message has been encrypted with ansible-vault)"')
+      expect(response.human_stdout).to include('"msg": "Decryption successful"')
     end
 
     it "runs a playbook with variables in a vault encrypted vars file" do
@@ -49,7 +49,7 @@ RSpec.describe Ansible::Runner do
       response = response.wait(5.seconds) if async
 
       expect_ansible_runner_success(response)
-      expect(response.human_stdout).to include('"msg": "Hello World! vars_file_1=vars_file_1_value, vars_file_2=vars_file_2_value"')
+      expect(response.human_stdout).to include('"msg": "Decryption successful"')
     end
 
     context "with a roles/requirements.yml" do

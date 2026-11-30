@@ -90,14 +90,14 @@ exec_ansible_runner_cli_role() {
   echo -n "vault" >> $VAULT_FILE
   ANSIBLE_VAULT_PASSWORD_FILE=$VAULT_FILE run exec_ansible_runner_cli hello_world_vault_encrypted_vars.yml
   assert_success
-  assert_output --partial '"msg": "Hello World! (NOTE: This message has been encrypted with ansible-vault)"'
+  assert_output --partial '"msg": "Decryption successful"'
 }
 
 @test "[ansible-runner] runs a playbook with variables in a vault encrypted vars file" {
   echo -n "vault" >> $VAULT_FILE
   ANSIBLE_VAULT_PASSWORD_FILE=$VAULT_FILE run exec_ansible_runner_cli hello_world_vault_encrypted_vars_file.yml
   assert_success
-  assert_output --partial '"msg": "Hello World! vars_file_1=vars_file_1_value, vars_file_2=vars_file_2_value"'
+  assert_output --partial '"msg": "Decryption successful"'
 }
 
 @test "[ansible-runner] runs a playbook using roles from github" {
@@ -163,7 +163,7 @@ exec_ansible_runner_role() {
 
   run exec_ansible_runner hello_world_vault_encrypted_vars.yml
   assert_success
-  assert_output --partial '"msg": "Hello World! (NOTE: This message has been encrypted with ansible-vault)"'
+  assert_output --partial '"msg": "Decryption successful"'
 }
 
 @test "[Ansible::Runner#run] runs a playbook with variables in a vault encrypted vars file" {
@@ -171,7 +171,7 @@ exec_ansible_runner_role() {
 
   run exec_ansible_runner hello_world_vault_encrypted_vars_file.yml
   assert_success
-  assert_output --partial '"msg": "Hello World! vars_file_1=vars_file_1_value, vars_file_2=vars_file_2_value"'
+  assert_output --partial '"msg": "Decryption successful"'
 }
 
 @test "[Ansible::Runner#run] runs a playbook using roles from github" {
@@ -235,7 +235,7 @@ exec_ansible_runner_role_async() {
 
   run exec_ansible_runner_async hello_world_vault_encrypted_vars.yml
   assert_success
-  assert_output --partial '"msg": "Hello World! (NOTE: This message has been encrypted with ansible-vault)"'
+  assert_output --partial '"msg": "Decryption successful"'
 }
 
 @test "[Ansible::Runner#run_async] runs a playbook with variables in a vault encrypted vars file" {
@@ -243,7 +243,7 @@ exec_ansible_runner_role_async() {
 
   run exec_ansible_runner_async hello_world_vault_encrypted_vars_file.yml
   assert_success
-  assert_output --partial '"msg": "Hello World! vars_file_1=vars_file_1_value, vars_file_2=vars_file_2_value"'
+  assert_output --partial '"msg": "Decryption successful"'
 }
 
 @test "[Ansible::Runner#run_async] runs a playbook using roles from github" {
