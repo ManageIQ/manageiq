@@ -1647,10 +1647,31 @@ class VmOrTemplate < ApplicationRecord
   end
 
   supports :destroy
-  supports_not :logs
+  supports_not :fetch_logs
 
-  def fetch_live_logs(lines = 200)
-    raise NotImplementedError, _("fetch_live_logs must be implemented in a subclass")
+  def fetch_logs(_options = {})
+    raise NotImplementedError, _("fetch_logs must be implemented in a subclass")
+  end
+
+  def fetch_logs_queue(userid, options = {})
+    raise MiqException::Error, unsupported_reason(:fetch_logs) unless supports?(:fetch_logs)
+
+    task_opts = {
+      :action => "Fetching logs for VM #{name}",
+      :userid => userid
+    }
+
+    queue_opts = {
+      :class_name  => self.class.name,
+      :instance_id => id,
+      :method_name => "fetch_logs",
+      :args        => [options],
+      :role        => "ems_operations",
+      :zone        => my_zone,
+      :queue_name  => ext_management_system.queue_name_for_ems_operations
+    }
+
+    MiqTask.generic_action_with_callback(task_opts, queue_opts)
   end
 
   # Stop showing Reconfigure VM task unless the subclass allows
