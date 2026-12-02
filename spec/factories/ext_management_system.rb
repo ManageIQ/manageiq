@@ -132,7 +132,7 @@ FactoryBot.define do
 
   factory :ems_hpc,
           :aliases => ["manageiq/providers/hpc_manager"],
-          :class   => "ManageIQ::Providers::HpcManager",
+          :class   => "ManageIQ::Providers::Slurm::HpcManager",
           :parent  => :ext_management_system
 
   factory :configuration_manager,
