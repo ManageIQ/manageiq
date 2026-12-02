@@ -211,6 +211,10 @@ group :scvmm, :manageiq_default do
   manageiq_plugin "manageiq-providers-scvmm"
 end
 
+group :slurm, :manageiq_default do
+  manageiq_plugin "manageiq-providers-slurm"
+end
+
 group :terraform_enterprise, :manageiq_default do
   manageiq_plugin "manageiq-providers-terraform_enterprise"
 end

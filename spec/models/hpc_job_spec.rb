@@ -52,6 +52,18 @@ RSpec.describe HpcJob do
       expect(subject.archived?).to be(true)
     end
 
+    it "sets the state to unknown when the job was never seen finished" do
+      subject.update!(:state => "RUNNING")
+      subject.disconnect_inv
+      expect(subject.reload.state).to eq("unknown")
+    end
+
+    it "keeps the state of a job that was seen finished" do
+      subject.update!(:state => "COMPLETED", :finished_on => 1.hour.ago)
+      subject.disconnect_inv
+      expect(subject.reload.state).to eq("COMPLETED")
+    end
+
     it "does not overwrite deleted_on if already archived" do
       subject.disconnect_inv
       original_deleted_on = subject.deleted_on

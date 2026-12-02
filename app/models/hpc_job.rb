@@ -16,6 +16,8 @@ class HpcJob < ApplicationRecord
     return if archived?
 
     _log.info("Disconnecting HPC Job [#{name}] id [#{id}] from EMS [#{ext_management_system&.name}] id [#{ext_management_system&.id}]")
+    # Final state is unknown if the job vanished before we saw it finish
+    self.state = "unknown" if finished_on.nil?
     self.deleted_on = Time.now.utc
     save
   end

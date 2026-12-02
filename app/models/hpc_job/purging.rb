@@ -5,7 +5,7 @@ class HpcJob < ApplicationRecord
 
     module ClassMethods
       def purge_date
-        ::Settings.hpc_entities.history.keep_archived_entities.to_i_with_method.seconds.ago.utc
+        ::Settings.hpc_entities.history.keep_archived_jobs.to_i_with_method.seconds.ago.utc
       end
 
       def purge_window_size

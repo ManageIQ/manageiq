@@ -882,6 +882,7 @@
 :hpc_entities:
   :history:
     :keep_archived_entities: 6.months
+    :keep_archived_jobs: 7.days
     :purge_window_size: 1000
 :product:
   :name:

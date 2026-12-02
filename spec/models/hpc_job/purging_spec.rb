@@ -22,6 +22,16 @@ RSpec.describe HpcJob do
       end
     end
 
+    context ".purge_date" do
+      it "uses the shorter job retention, not the one for queues and nodes" do
+        stub_settings_merge(:hpc_entities => {:history => {:keep_archived_entities => "6.months", :keep_archived_jobs => "7.days"}})
+
+        expect(described_class.purge_date).to be_within(1.minute).of("7.days".to_i_with_method.seconds.ago)
+        expect(HpcNode.purge_date).to be_within(1.minute).of("6.months".to_i_with_method.seconds.ago)
+        expect(HpcQueue.purge_date).to be_within(1.minute).of("6.months".to_i_with_method.seconds.ago)
+      end
+    end
+
     context ".purge" do
       let(:deleted_date) { 6.months.ago }
 
