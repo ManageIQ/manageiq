@@ -1,0 +1,41 @@
+# Proxmox VM Real Time Performance Chart Layouts
+---
+- :title: CPU (%)
+  :type: Area
+  :columns:
+  - cpu_usage_rate_average
+  :legends:
+  - CPU Usage
+  :max_value: 400.4
+  :decimals: 2
+
+- :title: Memory Usage (%)
+  :type: Area
+  :columns:
+  - mem_usage_absolute_average
+  :legends:
+  - Memory Usage
+
+- :title: Memory (MB)
+  :type: Area
+  :columns:
+  - derived_memory_used
+  - derived_memory_available
+  :legends:
+  - Used Memory
+  - Available Memory
+  :applies_to_method: memory_mb_available?
+
+- :title: Disk I/O (KBps)
+  :type: Area
+  :columns:
+  - disk_usage_rate_average
+  :legends:
+  - Disk Usage
+
+- :title: Network Traffic (KBps)
+  :type: Area
+  :columns:
+  - net_usage_rate_average
+  :legends:
+  - Network Usage
