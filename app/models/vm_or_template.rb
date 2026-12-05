@@ -1649,7 +1649,11 @@ class VmOrTemplate < ApplicationRecord
   supports :destroy
   supports_not :fetch_logs
 
-  def fetch_logs(_options = {})
+  def fetch_logs(options = {})
+    raw_fetch_logs(options)
+  end
+
+  def raw_fetch_logs(_options = {})
     raise NotImplementedError, _("fetch_logs must be implemented in a subclass")
   end
 
