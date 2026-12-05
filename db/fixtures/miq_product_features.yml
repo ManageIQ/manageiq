@@ -33,7 +33,7 @@
   :children:
   - :name: Fetch VM Logs
     :description: Fetch OS logs from VMs
-    :feature_type: view
+    :feature_type: control
     :identifier: vm_fetch_logs
   - :name: Accordions
     :description: All Accordions under Virtual Machines
