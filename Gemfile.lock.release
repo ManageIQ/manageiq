@@ -382,7 +382,7 @@ GIT
 
 GIT
   remote: https://github.com/ManageIQ/manageiq-ui-classic
-  revision: 1f069e28d465b1037ee31b8f5e2f9fbb3651b1da
+  revision: a04e1d922c0935fa4b75e670dd66eaa401a4ac6d
   branch: tal
   specs:
     manageiq-ui-classic (0.1.0)
