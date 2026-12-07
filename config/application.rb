@@ -135,6 +135,11 @@ module Vmdb
     # Starting in rails 7.1, the default is unset(nil) so we set it to YAML.
     config.active_record.default_column_serializer = YAML
 
+    # Insert before Rack::Runtime, which is ahead of Rack::MethodOverride, the first component that reads the body,
+    # and behind SecureHeaders so a 413 still gets security headers.
+    require_relative '../lib/request_body_size_limit_middleware'
+    config.middleware.insert_before Rack::Runtime, RequestBodySizeLimitMiddleware
+
     require_relative '../lib/request_started_on_middleware'
     config.middleware.use RequestStartedOnMiddleware
 
