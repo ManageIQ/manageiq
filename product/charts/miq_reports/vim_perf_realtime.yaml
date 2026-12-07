@@ -31,6 +31,8 @@ cols:
 - derived_memory_available
 - disk_usage_rate_average
 - net_usage_rate_average
+- mem_usage_absolute_average
+- mem_swapped_absolute_average
 - assoc_ids
 
 # Included tables (joined, has_one, has_many) and columns
@@ -50,6 +52,8 @@ col_order:
 - derived_memory_available
 - disk_usage_rate_average
 - net_usage_rate_average
+- mem_usage_absolute_average
+- mem_swapped_absolute_average
 - assoc_ids
 
 # Column titles, in order
@@ -66,6 +70,8 @@ headers:
 - Available
 - Avg I/O
 - Avg I/O
+- Avg Memory Usage
+- Avg Swap Used
 - Associated Record IDs
 
 # Condition expression for search filtering
