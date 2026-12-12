@@ -36,7 +36,7 @@ gem "dalli",                            "~>3.2.17",          :require => false
 gem "default_value_for",                "~>4.0"
 gem "drb",                              "~>2.2",             :require => false
 gem "fast_gettext",                     "~>3.1"
-gem "ffi",                              "< 1.17.0",          :require => false # Locked down due to build issue assertion failure on 1.17.3
+gem "ffi",                              "< 1.17.5",          :require => false # Locked down due to build issue assertion failure on 1.17.3
 gem "gettext_i18n_rails",               "~>1.11"
 gem "gettext_i18n_rails_js",            "~>1.3.0"
 gem "hamlit",                           "~>2.11.0"
