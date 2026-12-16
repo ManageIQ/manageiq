@@ -1660,6 +1660,10 @@ class VmOrTemplate < ApplicationRecord
   def fetch_logs_queue(userid, options = {})
     raise MiqException::Error, unsupported_reason(:fetch_logs) unless supports?(:fetch_logs)
 
+    raw_fetch_logs_queue(userid, options)
+  end
+
+  def raw_fetch_logs_queue(userid, options = {})
     task_opts = {
       :action => "Fetching logs for VM #{name}",
       :userid => userid
