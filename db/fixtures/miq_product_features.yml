@@ -7141,6 +7141,42 @@
     :description: Chargeback Rate measures Accordion
     :feature_type: node
     :identifier: measure
+# Employees
+  - :name: Employees
+    :description: Employee API permissions
+    :feature_type: node
+    :identifier: employees
+    :children:
+    - :name: View
+      :description: View Employees
+      :feature_type: view
+      :identifier: employee_view
+      :children:
+      - :name: List
+        :description: List Employees
+        :feature_type: view
+        :identifier: employee_show_list
+      - :name: Show
+        :description: View an Employee
+        :feature_type: view
+        :identifier: employee_show
+    - :name: Modify
+      :description: Create, edit, and delete Employees
+      :feature_type: admin
+      :identifier: employee_admin
+      :children:
+      - :name: Add
+        :description: Create an Employee
+        :feature_type: admin
+        :identifier: employee_new
+      - :name: Edit
+        :description: Edit an Employee
+        :feature_type: admin
+        :identifier: employee_edit
+      - :name: Delete
+        :description: Delete an Employee
+        :feature_type: admin
+        :identifier: employee_delete
 
 # SUI
 - :name: Service UI
