@@ -1,0 +1,3 @@
+---
+ignore:
+- GHSA-gp6v-qjfx-hrxc # TODO: Remove when jwt can be upgraded to 3.3.1+; Low (CVSS 3.7) - a non-numeric nbf claim bypasses the Not Before check. No 2.x fix, and oci 2.22, ibm_cloud_sdk_core 1.3 and manageiq-providers-embedded_terraform all require jwt 2.x
