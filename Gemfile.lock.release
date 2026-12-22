@@ -1145,7 +1145,7 @@ GEM
     proxmox-sdk (0.1.4)
       faraday (~> 2.14)
     pstore (0.2.1)
-    psych (5.5.0)
+    psych (5.5.5)
       date
       stringio
     public_suffix (7.0.5)
@@ -1610,7 +1610,7 @@ DEPENDENCIES
   pg-dsn_parser (~> 0.1.1)
   pg-logical_replication (~> 1.2)
   prism (>= 0.25.0)
-  psych (>= 3.1)
+  psych (>= 5.5.4)
   puma (~> 8.0, >= 8.0.5)
   qpid_proton (~> 0.37.0)
   query_relation (~> 0.2.0)
