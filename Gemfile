@@ -60,7 +60,7 @@ gem "optimist",                         "~>3.0",             :require => false
 gem "pg",                               ">=1.6.3.1",         :require => false, :source => "https://rubygems.manageiq.org"
 gem "pg-dsn_parser",                    "~>0.1.1",           :require => false
 gem "prism",                            ">=0.25.0",          :require => false # Used by DescendantLoader
-gem "psych",                            ">=3.1",             :require => false # 3.1 safe_load changed positional to kwargs like aliases: true: https://github.com/ruby/psych/commit/4d4439d6d0adfcbd211ea295779315f1baa7dadd
+gem "psych",                            ">=5.5.4",           :require => false
 gem "query_relation",                   "~>0.2.0",           :require => false
 gem "rack",                             ">=2.2.26",          :require => false
 gem "rack-attack",                      "~>6.8.0",           :require => false
