@@ -25,9 +25,9 @@ gem "activerecord-virtual_attributes",  "~>8.0.0"
 gem "acts_as_tree",                     "~>2.7" # acts_as_tree needs to be required so that it loads before ancestry
 gem "ancestry",                         "~>4.1.0",           :require => false
 gem "awesome_spawn",                    "~>1.6",             :require => false
-gem "aws-sdk-s3",                       "~>1.0",             :require => false # For FileDepotS3
+gem "aws-sdk-s3",                       "~>1.247",           :require => false # For FileDepotS3
 gem "bcrypt",                           "~> 3.1.10",         :require => false
-gem "bootsnap",                         ">= 1.8.1",          :require => false # for psych 3.3.2+ / 4 unsafe_load
+gem "bootsnap",                         ">= 1.27.1",         :require => false # for psych 3.3.2+ / 4 unsafe_load
 gem "bundler",                          ">= 2.5.20", "< 5",  :require => false
 gem "byebug",                                                :require => false
 gem "config",                           "~>5.1",             :require => false
@@ -60,7 +60,7 @@ gem "optimist",                         "~>3.0",             :require => false
 gem "pg",                               ">=1.6.3.1",         :require => false, :source => "https://rubygems.manageiq.org"
 gem "pg-dsn_parser",                    "~>0.1.1",           :require => false
 gem "prism",                            ">=0.25.0",          :require => false # Used by DescendantLoader
-gem "psych",                            ">=3.1",             :require => false # 3.1 safe_load changed positional to kwargs like aliases: true: https://github.com/ruby/psych/commit/4d4439d6d0adfcbd211ea295779315f1baa7dadd
+gem "psych",                            ">=5.5.4",           :require => false
 gem "query_relation",                   "~>0.2.0",           :require => false
 gem "rack",                             ">=2.2.26",          :require => false
 gem "rack-attack",                      "~>6.8.0",           :require => false
@@ -302,7 +302,7 @@ group :development do
   gem "foreman"
   gem "manageiq-style",                 "~>1.6", ">=1.6.1",  :require => false
   gem "PoParser"
-  gem "yard",                           ">= 0.9.36"
+  gem "yard",                           ">= 0.9.46"
 end
 
 group :test do
