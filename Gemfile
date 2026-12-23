@@ -27,7 +27,7 @@ gem "ancestry",                         "~>4.1.0",           :require => false
 gem "awesome_spawn",                    "~>1.6",             :require => false
 gem "aws-sdk-s3",                       "~>1.247",           :require => false # For FileDepotS3
 gem "bcrypt",                           "~> 3.1.10",         :require => false
-gem "bootsnap",                         ">= 1.8.1",          :require => false # for psych 3.3.2+ / 4 unsafe_load
+gem "bootsnap",                         ">= 1.27.1",         :require => false # for psych 3.3.2+ / 4 unsafe_load
 gem "bundler",                          ">= 2.5.20", "< 5",  :require => false
 gem "byebug",                                                :require => false
 gem "config",                           "~>5.1",             :require => false
