@@ -1246,7 +1246,7 @@ GEM
       logger
       mini_portile2 (~> 2.6)
       rake (> 12)
-    rdoc (8.0.0)
+    rdoc (8.2.0)
       erb
       prism (>= 1.6.0)
       rbs (>= 4.0.0)
