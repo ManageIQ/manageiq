@@ -90,6 +90,10 @@ class ManageIQ::Providers::Inventory::Persister
     manager.kind_of?(EmsStorage) ? manager : manager.storage_manager
   end
 
+  def hpc_manager
+    manager
+  end
+
   def assert_graph_integrity?
     !Rails.env.production?
   end

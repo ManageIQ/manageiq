@@ -43,6 +43,10 @@ module ManageIQ::Providers::Inventory::Persister::Builder::PersisterHelper
     add_collection_for_manager("storage", collection_name, extra_properties, settings, &block)
   end
 
+  def add_hpc_collection(collection_name, extra_properties = {}, settings = {}, &)
+    add_collection_for_manager("hpc", collection_name, extra_properties, settings, &)
+  end
+
   # builder_class for add_collection()
   def cloud
     ::ManageIQ::Providers::Inventory::Persister::Builder::CloudManager
@@ -83,6 +87,11 @@ module ManageIQ::Providers::Inventory::Persister::Builder::PersisterHelper
 
   def container
     ::ManageIQ::Providers::Inventory::Persister::Builder::ContainerManager
+  end
+
+  # builder_class for add_collection()
+  def hpc
+    ::ManageIQ::Providers::Inventory::Persister::Builder::HpcManager
   end
 
   # @param extra_settings [Hash]
